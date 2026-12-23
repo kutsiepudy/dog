@@ -1,5 +1,3 @@
-import { DIALOGUE_POOL } from "./dialogue.js";
-
 const dogGame = {
   score: 0,
   maxGood: 5,
