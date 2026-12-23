@@ -17,8 +17,9 @@ body {
   height: 60%;
   object-fit: contain;
   position: absolute;
-  left: 490px;
-  top: 50px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 #dialogue {
