@@ -10,7 +10,11 @@ body {
   overflow: hidden;
   position: relative;
   background-image: url("doghouse.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
+
 
 #sprite {
   width: 24%;
