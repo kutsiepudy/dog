@@ -1,0 +1,47 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background-image: url("images/doghouse.png");
+}
+
+#sprite {
+  width: 24%;
+  height: 60%;
+  object-fit: contain;
+  position: absolute;
+  left: 490px;
+  top: 50px;
+}
+
+#dialogue {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  text-align: center;
+  z-index: 2;
+}
+
+#controls {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+  z-index: 2;
+}
+
+button {
+  padding: 10px 24px;
+  cursor: pointer;
+}
