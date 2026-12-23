@@ -1,4 +1,4 @@
-const DIALOGUE_POOL = {
+export const DIALOGUE_POOL = {
   GOOD_ENDING: {
     ending: ["GOOD ENDING: You have a dog."]
   },
