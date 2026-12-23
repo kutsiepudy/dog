@@ -48,38 +48,61 @@ const dogGame = {
 };
 
 const dog = document.getElementById("sprite");
+const dialogueBox = document.getElementById("dialogue");
 const buttons = document.getElementById("controls");
 const praise = document.getElementById("praiseBtn");
 const scold = document.getElementById("scoldBtn");
 
 const sprites = {
-  GOOD_ENDING: "/sprites/good_ending.png",
-  VERY_HAPPY: "/sprites/very_good_boy.png",
-  HAPPY: "/sprites/good_boy.png",
-  NUETRAL: "/sprites/nuetral_boy.png",
-  UNSETTLED: "/sprites/bad_boy.png",
-  CORRUPTED: "/sprites/very_bad_boy.png",
-  BAD_ENDING: "/sprites/bad_ending.png"
+  GOOD_ENDING: "sprites/good_ending.png",
+  VERY_HAPPY:  "sprites/very_good_boy.png",
+  HAPPY:       "sprites/good_boy.png",
+  NEUTRAL:     "sprites/nuetral_boy.png",
+  UNSETTLED:   "sprites/bad_boy.png",
+  CORRUPTED:   "sprites/very_bad_boy.png",
+  BAD_ENDING:  "sprites/bad_ending.png"
 };
 
-function render(state) {
+let lastLine = "";
+
+function getRandomDialogue(stage, action) {
+  const stageData = DIALOGUE_POOL[stage];
+  if (!stageData) return "";
+
+  const lines = stageData[action] || [];
+  if (lines.length === 0) return "";
+  if (lines.length === 1) return lines[0];
+
+  let chosen;
+  do {
+    chosen = lines[Math.floor(Math.random() * lines.length)];
+  } while (chosen === lastLine);
+
+  lastLine = chosen;
+  return chosen;
+}
+
+function render(state, action) {
   if (!state) return;
 
-  sprite.src = sprites[state.stage];
+  dog.src = sprites[state.stage];
+
+  const lineType = state.gameOver ? "ending" : action;
+  dialogueBox.textContent = getRandomDialogue(state.stage, lineType);
 
   if (state.gameOver) {
-    controls.innerHTML = '<button onclick="location.reload()">PLAY AGAIN</button>';
-  };
-};
-
-praiseBtn.addEventListener("click", () => {
+    buttons.innerHTML = '<button onclick="location.reload()">PLAY AGAIN</button>';
+  }
+}
+praise.addEventListener("click", () => {
   const state = dogGame.praise();
-  render(state);
+  render(state, "praise");
 });
 
-scoldBtn.addEventListener("click", () => {
+scold.addEventListener("click", () => {
   const state = dogGame.scold();
-  render(state);
+  render(state, "scold");
 });
 
-render(dogGame.checkState());
+render(dogGame.checkState(), "start");
+
